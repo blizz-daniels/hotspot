@@ -94,8 +94,19 @@ h6 {font-size:1em;color:#e7e7e7}
 .dept-list dd p {text-align:left}
 /* header */
 #header .row-1 {height:136px;}
-#header .row-2 {height:390px;background:url(images/header-bg.png) no-repeat left bottom}
-#header .row-2.alt {height:278px;background:url(images/header-bg1.png) no-repeat left bottom;width:100%;padding:0;margin:0}
+#header .row-2 {
+  height:390px;
+  background:url(images/header-bg.png) no-repeat center bottom;
+  background-size: cover;
+}
+#header .row-2.alt {
+  height:278px;
+  background:url(images/header-bg1.png) no-repeat center bottom;
+  background-size: cover;
+  width:100%;
+  padding:0;
+  margin:0;
+}
 #header .row-2 .indent {padding:13px 0 0 13px}
 #header .logo {float:left;padding:36px 0 0 45px}
 #header .logo em {position:absolute;top:22px;text-transform:uppercase;font-style:normal;font-size:14px;font-family:"Trebuchet MS",Arial,Helvetica,sans-serif;font-weight:bold;padding-left:5px;color:#3a3f46;letter-spacing:1px}
@@ -174,20 +185,22 @@ a {color: var(--gold)}
 h1, h2, h3, h5 {color: var(--gold)}
 h1 a {color: var(--gold)}
 
-#header {background: url(images/header-bg-top.jpg) no-repeat left top}
-#header .row-1 {background: var(--navy)}
-#header .row-2 {
-  background: #f7f2e9;
+#header {
+  background: url(images/header-bg-top.jpg) no-repeat center top;
+  background-size: cover;
 }
+#header .row-1 {background: var(--navy)}
 #header .phones {color: var(--gold)}
 #header .logo strong {color: var(--gold-dark)}
 
 .header-box {
-  background: url(images/header-bg1.jpg) no-repeat left top;
+  background: url(images/header-bg1.jpg) no-repeat center;
+  background-size: cover;
   border: 1px solid rgba(209,139,33,0.25);
 }
 .header-box-small {
-  background: url(images/header-bg-small.jpg) no-repeat left top;
+  background: url(images/header-bg-small.jpg) no-repeat center;
+  background-size: cover;
   border: 1px solid rgba(209,139,33,0.25);
 }
 
@@ -287,6 +300,51 @@ h1 a {color: var(--gold)}
   box-shadow: none;
   z-index: 900;
 }
+
+/* Mobile nav toggle */
+.nav-toggle {
+  position: fixed;
+  top: 40px;
+  left: 10px;
+  width: 28px;
+  height: 22px;
+  opacity: 0;
+  z-index: 1001;
+}
+.nav-toggle-label {
+  position: fixed;
+  top: 40px;
+  left: 10px;
+  width: 28px;
+  height: 22px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  z-index: 1000;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  background: #fff7ea;
+  border: 1px solid rgba(15,26,43,0.12);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 6px 16px rgba(10,18,32,0.12);
+}
+.nav-toggle-label span {
+  display: block;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+.nav-toggle:checked + .nav-toggle-label span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.nav-toggle:checked + .nav-toggle-label span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle:checked + .nav-toggle-label span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
 #header .nav li {
   display: block;
 }
@@ -312,18 +370,35 @@ h1 a {color: var(--gold)}
 }
 
 @media (max-width: 980px) {
+  .nav-toggle-label {display: flex;}
   #main {
     width: 100%;
     margin-left: 0;
   }
   #header .nav {
-    position: static;
-    width: auto;
+    position: fixed;
+    top: 0;
+    right: -260px;
+    left: auto;
+    width: 260px;
+    height: 100vh;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin: 0;
+    padding: 120px 16px 16px 16px;
+    display: flex;
+    border-right: 1px solid rgba(15,26,43,0.12);
+    border-bottom: 0;
+    transition: right 0.25s ease;
+  }
+  #header .nav li a {
     height: auto;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin: 12px auto 0 auto;
+    line-height: 1.2;
+    padding: 12px 12px;
+  }
+  #header .nav-toggle:checked ~ .row-2 .nav {
+    right: 0;
   }
 }
 
@@ -333,6 +408,12 @@ h1 a {color: var(--gold)}
   #header .logo {padding: 22px 0 0 20px;}
   #header .phones {padding: 22px 20px 0 0;font-size:16px;}
   #content {padding: 18px 18px 22px 18px;}
+  .nav-toggle,
+  .nav-toggle-label {
+    left: auto;
+    right: 10px;
+    top: 35px;
+  }
 }
 
 /* === Fixed Top Bar Only (keep header image in flow) === */

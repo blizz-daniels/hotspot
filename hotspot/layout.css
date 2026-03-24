@@ -1,7 +1,18 @@
-#main {width:976px;margin:0 auto;position:relative}
+#main {width:auto;margin:0 0 0 200px;position:relative}
 #header {height:526px;background:url(images/header-bg-top.jpg) no-repeat left top}
 #header.small {height:414px}
 #header, #content, #footer {font-size:0.75em}
+
+@media (max-width: 980px) {
+  #main {margin-left:0}
+}
+
+@media (max-width: 640px) {
+  #header {height:auto}
+  #header.small {height:auto}
+  #header .row-2 {height:220px}
+  #header .row-2.alt {height:180px}
+}
 .col-1, .col-2, .col-3 {float:left}
 .aside {float:left;width:236px;margin-right:50px}
 .content {float:left;width:594px;position:relative}
@@ -17,3 +28,13 @@
 #page3 #content .col-1 {width:173px;margin-right:37px}
 #page3 #content .col-2 {width:173px;margin-right:37px}
 #page3 #content .col-3 {width:173px}
+
+@media (max-width: 980px) {
+  .aside,
+  .content,
+  .col-1, .col-2, .col-3 {
+    float: none;
+    width: 100%;
+    margin-right: 0;
+  }
+}
