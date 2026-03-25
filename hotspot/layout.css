@@ -10,8 +10,8 @@
 @media (max-width: 640px) {
   #header {height:auto}
   #header.small {height:auto}
-  #header .row-2 {height:220px}
-  #header .row-2.alt {height:180px}
+  #header .row-2 {height:auto}
+  #header .row-2.alt {height:auto}
 }
 .col-1, .col-2, .col-3 {float:left}
 .aside {float:left;width:236px;margin-right:50px}
